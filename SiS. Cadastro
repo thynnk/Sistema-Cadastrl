@@ -62,6 +62,25 @@ def buscar(usuarios):
     if not achou:
         print("Usuario nao encontrado.")
 
+def atualizar(usuarios):
+    print("\n--- ATUALIZAR USUARIO ---")
+    busca_id = input("Digite o ID do usuario para atualizar: ")
+    for u in usuarios:
+        if u["id"] == busca_id:
+            print("Encontrado -> ID:", u["id"], "| Nome:", u["nome"], "| Email:", u["email"])
+            novo_nome = input("Digite o novo nome (ou Enter para manter): ")
+            novo_email = input("Digite o novo email (ou Enter para manter): ")
+            
+            if novo_nome.strip() != "":
+                u["nome"] = novo_nome
+            if novo_email.strip() != "":
+                u["email"] = novo_email
+                
+            salvar_dados(usuarios)
+            print("Usuario atualizado com sucesso!")
+            return
+    print("Usuario nao encontrado.")
+
 def menu():
     usuarios = carregar_dados()
     
@@ -70,7 +89,8 @@ def menu():
         print("1 - Cadastrar Usuario")
         print("2 - Listar Usuarios")
         print("3 - Buscar Usuario por ID")
-        print("4 - Sair")
+        print("4 - Atualizar Usuario")
+        print("5 - Sair")
         opcao = input("Escolha uma opcao: ")
         
         if opcao == "1":
@@ -80,6 +100,8 @@ def menu():
         elif opcao == "3":
             buscar(usuarios)
         elif opcao == "4":
+            atualizar(usuarios)
+        elif opcao == "5":
             print("Saindo do programa...")
             break
         else:
