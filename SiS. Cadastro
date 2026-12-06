@@ -1,0 +1,89 @@
+import os
+
+def carregar_dados():
+    usuarios = []
+    if os.path.exists("usuarios.txt"):
+        arquivo = open("usuarios.txt", "r")
+        linhas = arquivo.readlines()
+        arquivo.close()
+        
+        for linha in linhas:
+            linha = linha.strip()
+            if linha != "":
+                dados = linha.split(";")
+                usuarios.append({
+                    "id": dados[0],
+                    "nome": dados[1],
+                    "email": dados[2]
+                })
+    return usuarios
+
+def salvar_dados(usuarios):
+    arquivo = open("usuarios.txt", "w")
+    for u in usuarios:
+        arquivo.write(u["id"] + ";" + u["nome"] + ";" + u["email"] + "\n")
+    arquivo.close()
+
+def cadastrar(usuarios):
+    print("\n--- NOVO CADASTRO ---")
+    id_user = input("Digite o ID: ")
+    
+    # verifica se id ja existe
+    for u in usuarios:
+        if u["id"] == id_user:
+            print("Erro: ID ja cadastrado!")
+            return
+            
+    nome = input("Digite o nome: ")
+    email = input("Digite o email: ")
+    
+    novo = {"id": id_user, "nome": nome, "email": email}
+    usuarios.append(novo)
+    salvar_dados(usuarios)
+    print("Usuario cadastrado com sucesso!")
+
+def listar(usuarios):
+    print("\n--- LISTA DE USUARIOS ---")
+    if len(usuarios) == 0:
+        print("Nenhum usuario cadastrado.")
+    else:
+        for u in usuarios:
+            print("ID:", u["id"], "| Nome:", u["nome"], "| Email:", u["email"])
+
+def buscar(usuarios):
+    print("\n--- BUSCAR USUARIO ---")
+    busca_id = input("Digite o ID para buscar: ")
+    achou = False
+    for u in usuarios:
+        if u["id"] == busca_id:
+            print("Encontrado -> ID:", u["id"], "| Nome:", u["nome"], "| Email:", u["email"])
+            achou = True
+            break
+    if not achou:
+        print("Usuario nao encontrado.")
+
+def menu():
+    usuarios = carregar_dados()
+    
+    while True:
+        print("\n===== MENU =====")
+        print("1 - Cadastrar Usuario")
+        print("2 - Listar Usuarios")
+        print("3 - Buscar Usuario por ID")
+        print("4 - Sair")
+        opcao = input("Escolha uma opcao: ")
+        
+        if opcao == "1":
+            cadastrar(usuarios)
+        elif opcao == "2":
+            listar(usuarios)
+        elif opcao == "3":
+            buscar(usuarios)
+        elif opcao == "4":
+            print("Saindo do programa...")
+            break
+        else:
+            print("Opcao invalida, tente novamente!")
+
+# Executa o programa
+menu()
